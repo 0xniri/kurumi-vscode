@@ -2,27 +2,16 @@
 
 Official language support for the [Kurumi](https://kurumi.run) programming language in Visual Studio Code and Code OSS.
 
-Target language version: **Kurumi 0.1.0-alpha.1**.
+## 0.2.0 preview
 
-## Features
+Use a development build of Kurumi with `kurumi lsp`. Set `kurumi.executable` in user settings to an absolute path if the CLI is outside PATH. Reload the window after changing the setting. The language client runs in trusted workspaces. It starts the CLI with the single argument `lsp`.
 
-- File association for `.krm` files (`kurumi` language ID) with the official Kurumi file icon.
-- TextMate syntax highlighting matching the `0.1.0-alpha.1` lexer, parser, and grammar:
-  - Line comments (`//`)
-  - Single-line UTF-8 string literals and valid escape sequences (`\"`, `\\`, `\n`, `\r`, `\t`, `\0`)
-  - Keywords (`fn`, `let`, `var`, `if`, `else`, `return`)
-  - Primitive types (`int`, `i64`, `bool`, `str`, `unit`)
-  - Boolean (`true`, `false`) and decimal integer literals
-  - Operators (`->`, `+=`, `||`, `&&`, `==`, `!=`, `<=`, `>=`, `<`, `>`, `=`, `!`, `+`, `-`, `*`, `/`, `%`)
-  - Function declarations, typed parameters, user function calls, and the built-in `print` function
-- Bracket matching, auto-closing pairs (`{}`, `()`, `""`), indentation rules, and code folding.
-- Snippets for currently supported language constructs (`main`, `fn`, `fnr`, `let`, `lett`, `var`, `vart`, `if`, `ife`, `print`, `ret`).
+- TextMate highlights generic parameters, traits and protocols, match expressions, async functions and interpolated strings.
+- The server provides diagnostics, formatting, hover, definitions, semantic tokens and completion. Import suggestions use the SDK index and resolved project dependencies.
+- Search symbols in open documents. References and checked local renames stay within the current file. Signature help covers local functions.
+- Try `dccommand` and `dccomponent` inside a function with an existing Discord client. Use `itermap` after importing `std.iter.map`. The `asyncmain` and `envargs` snippets create complete entry points.
 
-## Scope and Limitations
-
-This extension is declarative and lightweight, with no executable JavaScript or runtime dependencies.
-
-It only highlights syntax supported by Kurumi `0.1.0-alpha.1`. Planned post-alpha features (such as modules, `struct`, `match`, `Option`/`Result`, block comments, and string interpolation), as well as Language Server Protocol (LSP) diagnostics, semantic completion, and debugging, are not included in this release.
+Older language servers may provide fewer features. The extension does not install a compiler or execute project code.
 
 ## Local Installation
 
@@ -30,10 +19,10 @@ Install from a packaged `.vsix` file:
 
 ```sh
 # VS Code
-code --install-extension kurumi-0.1.0.vsix
+code --install-extension kurumi-0.2.0.vsix
 
 # Code OSS
-code-oss --install-extension kurumi-0.1.0.vsix
+code-oss --install-extension kurumi-0.2.0.vsix
 ```
 
 ## Links
@@ -47,3 +36,11 @@ code-oss --install-extension kurumi-0.1.0.vsix
 ## License
 
 Dual-licensed under [MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE).
+
+## Local verification
+
+Run `npm ci --ignore-scripts` and `npm test` to check the grammar. Package the extension with `vsce package`. On a desktop with Code OSS installed, run the packaged provider tests in a temporary profile.
+
+```sh
+python3 test/host.py /absolute/path/to/kurumi kurumi-0.2.0.vsix --code code-oss
+```
