@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- Connect trusted workspaces to the Kurumi language server.
+- Extend the grammar, bracket pairs, Discord snippets and standard library snippets.
+
 ## 0.1.1 (2026-12-20)
 
 Metadata and documentation link update (no functional syntax or snippet changes):

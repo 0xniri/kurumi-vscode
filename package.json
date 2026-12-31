@@ -1,8 +1,8 @@
 {
   "name": "kurumi",
   "displayName": "Kurumi",
-  "description": "Official language support for the Kurumi programming language (0.1.0-alpha.1).",
-  "version": "0.1.1",
+  "description": "Kurumi language support with syntax highlighting, snippets and kurumi lsp.",
+  "version": "0.2.0",
   "publisher": "kurumilang",
   "license": "MIT OR Apache-2.0",
   "icon": "assets/icon.png",
@@ -15,7 +15,7 @@
     "url": "https://github.com/0xniri/kurumi-vscode/issues"
   },
   "engines": {
-    "vscode": "^1.79.0"
+    "vscode": "^1.85.0"
   },
   "categories": [
     "Programming Languages",
@@ -57,6 +57,36 @@
         "language": "kurumi",
         "path": "./snippets/kurumi.code-snippets"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Kurumi",
+      "properties": {
+        "kurumi.executable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "kurumi",
+          "description": "Absolute path to the Kurumi CLI, or kurumi on PATH."
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:kurumi"
+  ],
+  "main": "./extension.js",
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  },
+  "scripts": {
+    "test": "node test/grammar.js"
   }
 }

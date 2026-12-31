@@ -3,35 +3,72 @@
   "name": "Kurumi",
   "scopeName": "source.kurumi",
   "patterns": [
-    { "include": "#comments" },
-    { "include": "#strings" },
-    { "include": "#function-declaration" },
-    { "include": "#keywords" },
-    { "include": "#booleans" },
-    { "include": "#types" },
-    { "include": "#builtin-functions" },
-    { "include": "#function-calls" },
-    { "include": "#numbers" },
-    { "include": "#operators" },
-    { "include": "#punctuation" }
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#interpolation"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#generic"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#function-declaration"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#booleans"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#function-calls"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
   ],
   "repository": {
     "comments": {
       "name": "comment.line.double-slash.kurumi",
       "match": "(//).*$",
       "captures": {
-        "1": { "name": "punctuation.definition.comment.kurumi" }
+        "1": {
+          "name": "punctuation.definition.comment.kurumi"
+        }
       }
     },
     "strings": {
       "name": "string.quoted.double.kurumi",
       "begin": "\"",
       "beginCaptures": {
-        "0": { "name": "punctuation.definition.string.begin.kurumi" }
+        "0": {
+          "name": "punctuation.definition.string.begin.kurumi"
+        }
       },
       "end": "(\")|(?=$)",
       "endCaptures": {
-        "1": { "name": "punctuation.definition.string.end.kurumi" }
+        "1": {
+          "name": "punctuation.definition.string.end.kurumi"
+        }
       },
       "patterns": [
         {
@@ -58,19 +95,35 @@
           "name": "meta.function.kurumi",
           "begin": "\\b(fn)\\b[ \\t]+(?!(?:fn|let|var|if|else|return|true|false|int|i64|bool|str|unit)\\b)([A-Za-z_][A-Za-z_0-9]*)[ \\t]*(\\()",
           "beginCaptures": {
-            "1": { "name": "storage.type.function.kurumi" },
-            "2": { "name": "entity.name.function.kurumi" },
-            "3": { "name": "punctuation.section.parens.begin.kurumi" }
+            "1": {
+              "name": "storage.type.function.kurumi"
+            },
+            "2": {
+              "name": "entity.name.function.kurumi"
+            },
+            "3": {
+              "name": "punctuation.section.parens.begin.kurumi"
+            }
           },
           "end": "(\\))|(?=\\{|\\bfn\\b)",
           "endCaptures": {
-            "1": { "name": "punctuation.section.parens.end.kurumi" }
+            "1": {
+              "name": "punctuation.section.parens.end.kurumi"
+            }
           },
           "patterns": [
-            { "include": "#comments" },
-            { "include": "#keywords" },
-            { "include": "#booleans" },
-            { "include": "#types" },
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#keywords"
+            },
+            {
+              "include": "#booleans"
+            },
+            {
+              "include": "#types"
+            },
             {
               "name": "variable.parameter.kurumi",
               "match": "\\b([A-Za-z_][A-Za-z_0-9]*)(?=[ \\t]*:)"
@@ -88,8 +141,12 @@
         {
           "match": "\\b(fn)\\b[ \\t]+(?!(?:fn|let|var|if|else|return|true|false|int|i64|bool|str|unit)\\b)([A-Za-z_][A-Za-z_0-9]*)\\b",
           "captures": {
-            "1": { "name": "storage.type.function.kurumi" },
-            "2": { "name": "entity.name.function.kurumi" }
+            "1": {
+              "name": "storage.type.function.kurumi"
+            },
+            "2": {
+              "name": "entity.name.function.kurumi"
+            }
           }
         }
       ]
@@ -98,7 +155,7 @@
       "patterns": [
         {
           "name": "keyword.control.conditional.kurumi",
-          "match": "\\b(if|else)\\b"
+          "match": "\\b(if|else|match|while|loop|for|in|break|continue|async|await)\\b"
         },
         {
           "name": "keyword.control.flow.return.kurumi",
@@ -110,7 +167,7 @@
         },
         {
           "name": "storage.type.kurumi",
-          "match": "\\b(let|var)\\b"
+          "match": "\\b(let|var|pub|const|import|as|struct|enum|impl|trait|protocol)\\b"
         }
       ]
     },
@@ -120,7 +177,7 @@
     },
     "types": {
       "name": "support.type.primitive.kurumi",
-      "match": "\\b(int|i64|bool|str|unit)\\b"
+      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result)\\b"
     },
     "builtin-functions": {
       "name": "support.function.builtin.kurumi",
@@ -132,10 +189,14 @@
     },
     "numbers": {
       "name": "constant.numeric.integer.decimal.kurumi",
-      "match": "(?<![A-Za-z0-9_])[0-9]+"
+      "match": "(?<![A-Za-z0-9_])[0-9]+(?:\\.[0-9]+)?"
     },
     "operators": {
       "patterns": [
+        {
+          "name": "keyword.operator.kurumi",
+          "match": "=>|\\.\\.=|\\.\\.|\\?|-=|\\*=|/="
+        },
         {
           "name": "keyword.operator.arrow.kurumi",
           "match": "->"
@@ -191,6 +252,60 @@
         {
           "name": "punctuation.separator.colon.kurumi",
           "match": ":"
+        }
+      ]
+    },
+    "interpolation": {
+      "name": "string.quoted.double.interpolated.kurumi",
+      "begin": "\\bf\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.kurumi",
+          "match": "\\\\[\"\\\\nrt0]"
+        },
+        {
+          "match": "\\{\\{|\\}\\}",
+          "name": "constant.character.escape.kurumi"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "name": "meta.interpolation.kurumi",
+          "contentName": "meta.embedded.expression.kurumi",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "declaration": {
+      "match": "\\b(struct|enum|impl|trait|protocol)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.kurumi"
+        },
+        "2": {
+          "name": "entity.name.type.kurumi"
+        }
+      }
+    },
+    "generic": {
+      "name": "meta.type.parameters.kurumi",
+      "begin": "(?<=[A-Za-z0-9_])<(?=[A-Za-z_][A-Za-z0-9_,.: +<>]*>)",
+      "end": ">|$",
+      "patterns": [
+        {
+          "include": "#generic"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z_0-9]*\\b",
+          "name": "entity.name.type.parameter.kurumi"
         }
       ]
     }

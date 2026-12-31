@@ -87,5 +87,54 @@
       "return ${1:value}$0"
     ],
     "description": "Return statement"
+  },
+  "Discord slash command": {
+    "prefix": "dccommand",
+    "body": [
+      "${1:client}.command(\"${2:ping}\", \"${3:Ping}\", fn(ctx) {",
+      "    let reply = expect(ctx.reply(\"${4:pong}\"), \"reply\")",
+      "})"
+    ],
+    "description": "Discord slash command"
+  },
+  "Discord component": {
+    "prefix": "dccomponent",
+    "body": [
+      "${1:client}.on_component(\"${2:button}\", fn(ctx) {",
+      "    let reply = expect(ctx.reply_ephemeral(\"${3:Done}\"), \"reply\")",
+      "})"
+    ],
+    "description": "Discord component"
+  },
+  "Map a list (import std.iter.map)": {
+    "prefix": "itermap",
+    "body": [
+      "let ${1:doubled} = map(${2:items}, fn(n: int) -> int { return n * 2 })"
+    ],
+    "description": "Map a list (import std.iter.map)"
+  },
+  "Async task entry point": {
+    "prefix": "asyncmain",
+    "body": [
+      "import std.task.yield_now",
+      "",
+      "async fn main() {",
+      "    await yield_now()",
+      "    ${0:print(\"ready\")}",
+      "}"
+    ],
+    "description": "Async task entry point"
+  },
+  "Read CLI arguments": {
+    "prefix": "envargs",
+    "body": [
+      "import std.env.args",
+      "",
+      "fn main() {",
+      "    let argv = args()",
+      "    print(argv.len())",
+      "}"
+    ],
+    "description": "Read CLI arguments"
   }
 }
