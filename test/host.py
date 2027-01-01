@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("kurumi", type=Path)
 parser.add_argument("vsix", type=Path)
 parser.add_argument("--code", default="code")
+parser.add_argument("--discord", type=Path, required=True, help="Local Kurumi discord package")
 args = parser.parse_args()
 
 with tempfile.TemporaryDirectory(prefix="kurumi-host-") as tmp:
@@ -32,9 +33,14 @@ with tempfile.TemporaryDirectory(prefix="kurumi-host-") as tmp:
     }))
     (runner / "main.js").write_text("exports.activate = () => {};")
     shutil.copyfile(Path(__file__).with_name("host.js"), runner / "host.js")
+    (project / "kurumi.toml").write_text('[package]\nname = "app"\nentry = "main.krm"\n')
     (project / "main.krm").write_text(
         "fn twice(n: int) -> int { return n * 2 }\nfn main(){print(twice(21))}\n"
     )
+    subprocess.run([args.kurumi.resolve(), "add", "discord", "--path", args.discord.resolve(strict=True)], cwd=project, check=True)
+    (project / "sdk.krm").write_text("import discord.client.Cli")
+    for index in range(2000):
+        (project / f"module_{index}.krm").write_text(f"pub fn item_{index}() {{}}\n")
     code = [args.code, "--user-data-dir", profile, "--extensions-dir", base / "extensions"]
     subprocess.run([*code, "--install-extension", args.vsix.resolve(strict=True)], check=True, timeout=60)
     subprocess.run([*code, "--wait", "--disable-telemetry", "--disable-updates",
