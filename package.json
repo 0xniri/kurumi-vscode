@@ -68,10 +68,36 @@
           "description": "Absolute path to the Kurumi CLI, or kurumi on PATH."
         }
       }
-    }
+    },
+    "commands": [
+      {
+        "command": "kurumi.template",
+        "title": "Kurumi: Open Starter Template"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "kurumi",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "build",
+              "run",
+              "test"
+            ]
+          }
+        }
+      }
+    ]
   },
   "activationEvents": [
-    "onLanguage:kurumi"
+    "onLanguage:kurumi",
+    "onTaskType:kurumi",
+    "workspaceContains:kurumi.toml"
   ],
   "main": "./extension.js",
   "dependencies": {

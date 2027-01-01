@@ -30,6 +30,29 @@ exports.run = async () => {
     const suggestions = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider',
         imports.uri, new vscode.Position(0, 18));
     assert.ok(suggestions.items.some(i => i.label === 'std.iter.map'), 'module completion');
+    const sdk = await vscode.workspace.openTextDocument(vscode.Uri.joinPath(root, 'sdk.krm'));
+    await vscode.window.showTextDocument(sdk);
+    const discord = await vscode.commands.executeCommand("vscode.executeCompletionItemProvider", sdk.uri, sdk.lineAt(0).range.end);
+    assert.ok(discord.items.some(i => i.label === "discord.client.Client"), "Discord completion");
+    const refs = await execute('Reference', position);
+    assert.equal(refs.length, 2, 'local declaration and use');
+    const rename = await vscode.commands.executeCommand('vscode.executeDocumentRenameProvider', doc.uri, new vscode.Position(0, 9), 'value');
+    assert.equal(rename.get(doc.uri).length, 2, 'parameter rename');
+    const sig = await execute('SignatureHelp', new vscode.Position(1, 22));
+    assert.ok(sig.signatures[0].label.includes('twice'), 'signature help');
+    const symbols = await vscode.commands.executeCommand('vscode.executeWorkspaceSymbolProvider', 'twice');
+    assert.ok(symbols.some(s => s.name === 'twice'), 'workspace symbols');
+    const semantic = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', doc.uri);
+    assert.ok(semantic.data.length > 0, 'semantic tokens');
+    const tasks = await vscode.tasks.fetchTasks({ type: 'kurumi' });
+    assert.deepEqual(tasks.map(t => t.definition.command).sort(), ['build','run','test']);
+    for (const task of tasks) {
+        assert.ok(task.execution instanceof vscode.ProcessExecution);
+        assert.deepEqual(task.execution.args, [task.definition.command]);
+    }
+    const manifest = await vscode.workspace.openTextDocument(vscode.Uri.joinPath(root, 'kurumi.toml'));
+    const fields = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider', manifest.uri, new vscode.Position(0,0));
+    assert.ok(fields.items.some(i => i.label === '[dependencies]'), 'manifest completion');
     const broken = await vscode.workspace.openTextDocument({ language: 'kurumi', content: 'fn main() { print(unknown) }' });
     await vscode.window.showTextDocument(broken);
     for (let i = 0; i < 80; i++) {
