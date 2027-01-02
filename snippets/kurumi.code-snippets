@@ -1,4 +1,39 @@
 {
+  "Joining cooperative tasks": {
+    "prefix": "krmtask_group",
+    "body": [
+      "import std.group.task_group",
+      "import std.group.start",
+      "import std.group.join_all",
+      "import std.channel.cancellation_token",
+      "import std.channel.CancellationToken",
+      "import std.channel.is_cancelled",
+      "import std.task.yield_now",
+      "",
+      "async fn reader(stop: CancellationToken) -> Result<str, str> {",
+      "    while !is_cancelled(stop) { await yield_now() }",
+      "    print(\"reader released\")",
+      "    return Ok(\"stopped\")",
+      "}",
+      "",
+      "async fn writer(stop: CancellationToken) -> Result<str, str> {",
+      "    await yield_now()",
+      "    return Err(\"write failed\")",
+      "}",
+      "",
+      "async fn main() {",
+      "    let jobs = task_group<str>(cancellation_token())",
+      "    print(start(jobs, reader))",
+      "    print(start(jobs, writer))",
+      "    match await join_all(jobs) {",
+      "        Ok(values) => { print(values.len()) }",
+      "        Err(reason) => { print(reason) }",
+      "    }",
+      "    print(start(jobs, writer))",
+      "}"
+    ],
+    "description": "Joining cooperative tasks example"
+  },
   "Waiting for channel capacity": {
     "prefix": "krmbackpressure",
     "body": [
