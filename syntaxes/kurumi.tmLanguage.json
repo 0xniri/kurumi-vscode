@@ -181,7 +181,7 @@
     },
     "types": {
       "name": "support.type.primitive.kurumi",
-      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result|FilterCursor|Stream|TaskGroup|Semaphore|BinaryReader|BinaryWriter|Channel|CancellationToken)\\b"
+      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result|FilterCursor|Stream|TaskGroup|Lavalink|NodeConfig|TrackQueue|RouteGroup|ParsedUrl|Multipart|Semaphore|BinaryReader|BinaryWriter|Channel|CancellationToken)\\b"
     },
     "builtin-functions": {
       "name": "support.function.builtin.kurumi",
