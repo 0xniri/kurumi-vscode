@@ -1,4 +1,9 @@
 {
+  "Lazy filter": {
+    "prefix": "lazyfilter",
+    "body": ["let ${1:cursor} = lazy_filter(${2:items}, fn(x: int) -> bool { return x > 0 })", "match next_match($1) {", "    Some(value) => { print(value) },", "    None => { print(\"empty\") },", "}"],
+    "description": "Read one match after importing std.iter.lazy_filter and std.iter.next_match"
+  },
   "Type alias": {
     "prefix": "type",
     "body": ["type ${1:Name} = ${2:ExistingType}"],
