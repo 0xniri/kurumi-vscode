@@ -1,4 +1,9 @@
 {
+  "Type alias": {
+    "prefix": "type",
+    "body": ["type ${1:Name} = ${2:ExistingType}"],
+    "description": "Name an existing concrete type"
+  },
   "Main Function": {
     "prefix": "main",
     "body": [

@@ -282,7 +282,7 @@
       ]
     },
     "declaration": {
-      "match": "\\b(struct|enum|impl|trait|protocol)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "match": "\\b(struct|enum|impl|trait|protocol|type(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*=))\\s+([A-Za-z_][A-Za-z0-9_]*)",
       "captures": {
         "1": {
           "name": "storage.type.kurumi"

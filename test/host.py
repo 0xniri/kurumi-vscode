@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory(prefix="kurumi-host-") as tmp:
         "fn twice(n: int) -> int { return n * 2 }\nfn main(){print(twice(21))}\n"
     )
     subprocess.run([args.kurumi.resolve(), "add", "discord", "--path", args.discord.resolve(strict=True)], cwd=project, check=True)
+    (project / "alias.krm").write_text("type Count = int\nfn main() { let value: Count = 42\n print(value) }\n")
     (project / "sdk.krm").write_text("import discord.client.Cli")
     for index in range(2000):
         (project / f"module_{index}.krm").write_text(f"pub fn item_{index}() {{}}\n")
