@@ -1,4 +1,29 @@
 {
+  "Method ownership through aliases": {
+    "prefix": "krmimpl_owner",
+    "body": [
+      "struct Record {",
+      "    title: str,",
+      "}",
+      "",
+      "type Entry = Record",
+      "",
+      "impl Record {",
+      "    fn name(self) -> str { return self.title }",
+      "}",
+      "",
+      "impl Entry {",
+      "    fn size(self) -> int { return self.title.len() }",
+      "}",
+      "",
+      "fn main() {",
+      "    let item: Entry = Record(title: \"blue\")",
+      "    print(item.name())",
+      "    print(item.size())",
+      "}"
+    ],
+    "description": "Method ownership through aliases example"
+  },
   "Discord reactions": {
     "prefix": "krmreactions",
     "body": [
