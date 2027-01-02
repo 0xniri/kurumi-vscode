@@ -1,4 +1,95 @@
 {
+  "Pull streams": {
+    "prefix": "krmstream",
+    "body": [
+      "import std.iter.stream",
+      "import std.iter.lazy_map",
+      "import std.iter.lazy_take",
+      "import std.iter.collect",
+      "import std.iter.advance",
+      "",
+      "fn main() {",
+      "    let words = stream([\"red\", \"blue\", \"green\"])",
+      "    let lengths = lazy_map(words, fn(s: str) -> int { return s.len() })",
+      "    for n in collect(lazy_take(lengths, 2)) { print(n) }",
+      "    match advance(words) {",
+      "        Some(word) => { print(word) },",
+      "        None => { print(\"empty\") },",
+      "    }",
+      "}"
+    ],
+    "description": "Pull streams example"
+  },
+  "Bounded channels": {
+    "prefix": "krmchannel",
+    "body": [
+      "import std.channel.bounded",
+      "import std.channel.try_send",
+      "import std.channel.try_receive",
+      "import std.channel.close",
+      "import std.channel.drained",
+      "",
+      "fn main() {",
+      "    match bounded<str>(2) {",
+      "        Some(jobs) => {",
+      "            print(try_send(jobs, \"first\"))",
+      "            print(try_send(jobs, \"second\"))",
+      "            print(try_send(jobs, \"overflow\"))",
+      "            close(jobs)",
+      "            while !drained(jobs) {",
+      "                match try_receive(jobs) {",
+      "                    Some(job) => { print(job) },",
+      "                    None => { break },",
+      "                }",
+      "            }",
+      "            print(try_send(jobs, \"late\"))",
+      "        },",
+      "        None => { print(\"invalid capacity\") },",
+      "    }",
+      "}"
+    ],
+    "description": "Bounded channels example"
+  },
+  "Cooperative cancellation": {
+    "prefix": "krmcancel",
+    "body": [
+      "import std.channel.cancellation_token",
+      "import std.channel.request_cancel",
+      "import std.channel.is_cancelled",
+      "",
+      "fn main() {",
+      "    let stop = cancellation_token()",
+      "    let worker = stop",
+      "    print(is_cancelled(worker))",
+      "    request_cancel(stop)",
+      "    request_cancel(stop)",
+      "    print(is_cancelled(worker))",
+      "    print(is_cancelled(cancellation_token()))",
+      "}"
+    ],
+    "description": "Cooperative cancellation example"
+  },
+  "Fallible streams": {
+    "prefix": "krmtry_collect",
+    "body": [
+      "import std.iter.stream",
+      "import std.iter.lazy_map",
+      "import std.iter.try_collect",
+      "",
+      "fn main() {",
+      "    let checked = lazy_map(stream([2, -1, 4]), fn(n: int) -> Result<int, str> {",
+      "        print(n)",
+      "        if n < 0 { return Err(\"negative\") }",
+      "        return Ok(n)",
+      "    })",
+      "    match try_collect(checked) {",
+      "        Ok(values) => { print(values.len()) },",
+      "        Err(reason) => { print(reason) },",
+      "    }",
+      "}"
+    ],
+    "description": "Fallible streams example"
+  },
   "Lazy filter": {
     "prefix": "lazyfilter",
     "body": ["let ${1:cursor} = lazy_filter(${2:items}, fn(x: int) -> bool { return x > 0 })", "match next_match($1) {", "    Some(value) => { print(value) },", "    None => { print(\"empty\") },", "}"],
