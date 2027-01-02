@@ -44,6 +44,17 @@ exports.run = async () => {
     assert.ok(symbols.some(s => s.name === 'twice'), 'workspace symbols');
     const semantic = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', doc.uri);
     assert.ok(semantic.data.length > 0, 'semantic tokens');
+    const alias = await vscode.workspace.openTextDocument(vscode.Uri.joinPath(root, 'alias.krm'));
+    await vscode.window.showTextDocument(alias);
+    const aliasUse = new vscode.Position(1, alias.lineAt(1).text.indexOf('Count') + 1);
+    const aliasDefs = await vscode.commands.executeCommand('vscode.executeDefinitionProvider', alias.uri, aliasUse);
+    assert.equal((aliasDefs[0].targetRange || aliasDefs[0].range).start.line, 0, 'alias definition');
+    const aliasSymbols = await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', alias.uri);
+    assert.ok(aliasSymbols.some(symbol => symbol.name === 'Count'), 'alias document symbol');
+    const aliasCompletion = await vscode.commands.executeCommand('vscode.executeCompletionItemProvider', alias.uri, aliasUse);
+    assert.ok(aliasCompletion.items.some(item => item.label === 'Count'), 'alias completion');
+    const aliasTokens = await vscode.commands.executeCommand('vscode.provideDocumentSemanticTokens', alias.uri);
+    assert.ok(aliasTokens.data.some((value, index) => index % 5 === 3 && value === 3), 'alias type token');
     const tasks = await vscode.tasks.fetchTasks({ type: 'kurumi' });
     assert.deepEqual(tasks.map(t => t.definition.command).sort(), ['build','run','test']);
     for (const task of tasks) {

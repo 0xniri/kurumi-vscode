@@ -19,6 +19,7 @@ async function test() {
         ['trait Named {', 'Named', 'entity.name.type'],
         ['struct Item {', 'Item', 'entity.name.type'],
         ['enum State {', 'State', 'entity.name.type'],
+        ['pub type Labels = List<str>', 'Labels', 'entity.name.type'],
         ['fn show<T: Named>(x: T)', 'T', 'entity.name.type.parameter'],
         ['async fn run()', 'async', 'keyword.control'],
         ['match await task {', 'await', 'keyword.control'],
