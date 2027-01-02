@@ -31,6 +31,10 @@
       "include": "#types"
     },
     {
+      "name": "variable.parameter.label.kurumi",
+      "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=[ \\t]*:)"
+    },
+    {
       "include": "#builtin-functions"
     },
     {

@@ -1,4 +1,20 @@
 {
+  "Named and default arguments": {
+    "prefix": "krmarguments",
+    "body": [
+      "fn describe<T>(value: T, label: str = \"item\", visible: bool = true) -> T {",
+      "    if visible { print(label) }",
+      "    return value",
+      "}",
+      "",
+      "fn main() {",
+      "    print(describe(7))",
+      "    print(describe(label: \"color\", value: \"blue\"))",
+      "    print(describe(visible: false, value: 9))",
+      "}"
+    ],
+    "description": "Named and default arguments example"
+  },
   "Match arms on separate lines": {
     "prefix": "krmmatch_lines",
     "body": [
