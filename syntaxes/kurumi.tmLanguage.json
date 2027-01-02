@@ -177,7 +177,7 @@
     },
     "types": {
       "name": "support.type.primitive.kurumi",
-      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result)\\b"
+      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result|FilterCursor)\\b"
     },
     "builtin-functions": {
       "name": "support.function.builtin.kurumi",
