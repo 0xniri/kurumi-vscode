@@ -31,6 +31,10 @@
       "include": "#types"
     },
     {
+      "name": "variable.parameter.label.kurumi",
+      "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=[ \\t]*:)"
+    },
+    {
       "include": "#builtin-functions"
     },
     {
@@ -177,7 +181,7 @@
     },
     "types": {
       "name": "support.type.primitive.kurumi",
-      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result|FilterCursor|Stream|Channel|CancellationToken)\\b"
+      "match": "\\b(int|i64|f64|bool|str|unit|Bytes|List|Array|Map|Set|Task|Option|Result|FilterCursor|Stream|TaskGroup|Channel|CancellationToken)\\b"
     },
     "builtin-functions": {
       "name": "support.function.builtin.kurumi",
