@@ -1,4 +1,18 @@
 {
+  "Match arms on separate lines": {
+    "prefix": "krmmatch_lines",
+    "body": [
+      "fn main() {",
+      "    let items = [7]",
+      "    match items.get(0) {",
+      "        Some(n) if n > 5 => { print(n) }",
+      "        Some(_) => { print(\"small\") }",
+      "        None => { print(\"missing\") }",
+      "    }",
+      "}"
+    ],
+    "description": "Match arms on separate lines example"
+  },
   "Pull streams": {
     "prefix": "krmstream",
     "body": [
